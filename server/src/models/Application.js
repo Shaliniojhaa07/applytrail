@@ -12,6 +12,7 @@ const applicationSchema = new mongoose.Schema(
     appliedDate: { type: Date },
     followUpDate: { type: Date },
     notes: { type: String, trim: true, maxlength: 1000, default: '' },
+    priority: { type: String, enum: ['Low', 'Medium', 'High'], default: 'Medium' },
   },
   { timestamps: true }
 );

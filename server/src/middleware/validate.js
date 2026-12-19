@@ -17,6 +17,7 @@ const bodyRules = (isUpdate) => {
     required(body('company'), 'Company').isLength({ max: 100 }).withMessage('Company must be 100 characters or fewer'),
     required(body('role'), 'Role').isLength({ max: 100 }).withMessage('Role must be 100 characters or fewer'),
     body('status').optional().isIn(STATUSES).withMessage(`Status must be one of: ${STATUSES.join(', ')}`),
+    body('priority').optional({ values: 'falsy' }).isIn(['Low', 'Medium', 'High']).withMessage('Priority must be Low, Medium, or High'),
     body('jobUrl').optional({ values: 'falsy' }).isURL({ require_protocol: true }).withMessage('Job URL must start with http:// or https://'),
     body('appliedDate').optional({ values: 'falsy' }).isISO8601().withMessage('Applied date must be a valid date'),
     body('followUpDate').optional({ values: 'falsy' }).isISO8601().withMessage('Follow-up date must be a valid date'),

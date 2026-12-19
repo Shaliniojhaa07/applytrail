@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { STATUSES } from '../api.js';
 
-const EMPTY = { company: '', role: '', status: 'Wishlist', location: '', jobUrl: '', appliedDate: '', followUpDate: '', notes: '' };
+const EMPTY = { company: '', role: '', status: 'Wishlist', priority: 'Medium', location: '', jobUrl: '', appliedDate: '', followUpDate: '', notes: '' };
 const toDateInput = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
 
 function validate(f) {
@@ -54,6 +54,13 @@ export default function ApplicationForm({ editing, onSubmit, onCancel, saving })
         <label>Status
           <select value={form.status} onChange={set('status')}>
             {STATUSES.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </label>
+        <label>Priority
+          <select value={form.priority} onChange={set('priority')}>
+            <option key="Low">Low</option>
+            <option key="Medium">Medium</option>
+            <option key="High">High</option>
           </select>
         </label>
         <label>Location

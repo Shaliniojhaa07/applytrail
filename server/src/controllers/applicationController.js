@@ -6,7 +6,7 @@ const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Only these fields can be written by clients (prevents mass assignment).
 const pick = (body) => {
-  const allowed = ['company', 'role', 'status', 'location', 'jobUrl', 'appliedDate', 'followUpDate', 'notes'];
+  const allowed = ['company', 'role', 'status', 'location', 'jobUrl', 'appliedDate', 'followUpDate', 'notes', 'priority'];
   return allowed.reduce((acc, key) => {
     if (body[key] !== undefined) acc[key] = body[key] === '' && key.endsWith('Date') ? null : body[key];
     return acc;

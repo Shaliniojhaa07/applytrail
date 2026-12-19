@@ -19,6 +19,7 @@ export default function ApplicationList({ items, loading, onStatus, onEdit, onDe
               {a.location && <span className="muted"> - {a.location}</span>}
             </p>
             {a.notes && <p className="notes">{a.notes}</p>}
+            {a.priority && <p className="priority">Priority: {a.priority}</p>}
             <p className="dates muted">
               {a.appliedDate && <span>Applied {fmt(a.appliedDate)}</span>}
               {a.followUpDate && (
