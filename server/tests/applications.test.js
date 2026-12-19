@@ -36,6 +36,19 @@ describe('POST /api/applications', () => {
     const res = await request(app).post('/api/applications').send({ ...valid, status: 'Maybe' });
     expect(res.status).toBe(400);
   });
+
+  it('creates an application with default priority Medium', async () => {
+    const res = await request(app).post('/api/applications').send(valid);
+    expect(res.status).toBe(201);
+    expect(res.body.priority).toBe('Medium');
+  });
+
+  it('rejects an invalid priority', async () => {
+    const res = await request(app).post('/api/applications').send({ ...valid, priority: 'Urgent' });
+    expect(res.status).toBe(400);
+    const fields = res.body.errors.map((e) => e.field);
+    expect(fields).toEqual(expect.arrayContaining(['priority']));
+  });
 });
 
 describe('GET /api/applications', () => {
@@ -87,5 +100,13 @@ describe('PUT / DELETE /api/applications/:id', () => {
     const res = await request(app).delete(`/api/applications/${doc._id}`);
     expect(res.status).toBe(204);
     expect(await Application.countDocuments()).toBe(0);
+  });
+
+  it('updates priority to High', async () => {
+    const doc = await Application.create({ company: 'TestCo', role: 'Dev' });
+    const docId = doc._id;
+    const res = await request(app).put(`/api/applications/${docId}`).send({ priority: 'High' });
+    expect(res.status).toBe(200);
+    expect(res.body.priority).toBe('High');
   });
 });

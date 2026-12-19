@@ -71,20 +71,41 @@ npm test
 The first run downloads a MongoDB binary for the in-memory test database.
 
 ## Screenshots
-_Add screenshots or a short screen recording here (dashboard, add form, validation error, filtered list)._
+### Main page
+![Main page](Screenshots/home.png)
 
+### Validation errors
+![Validation errors](Screenshots/validation.png)
+
+### Priority field
+![Priority field](Screenshots/Priority.png)
+
+### Applied application
+![Applied application](Screenshots/Applied.png)
+
+### Code0 in use
+![Code0](Screenshots/code0.png)
 ## AI development experience (Code0)
-_Write this section from your real usage. Template:_
 
-1. **Task:** e.g. designing the Mongoose schema and validation rules
-   - What I asked Code0:
-   - How it helped:
-   - What I verified myself:
-   - Outcome:
-2. **Task:** e.g. writing the Express controllers
-3. **Task:** e.g. building the React form component
-4. **Task:** e.g. debugging an issue (describe the actual bug)
-5. **Task:** e.g. writing API tests
+I used the Code0 VS Code extension (OpenRouter, free "Auto" model, "asks first" permission mode) for three tasks. I reviewed each change before allowing it, and I kept my `.env` file out of reach of the tool.
+
+### 1. Understanding the codebase
+- **What I asked Code0:** To explain the project structure and trace what happens when the "Add application" form is submitted, from the React component to MongoDB and back.
+- **How it helped:** It gave a step-by-step flow (form validation, `App.save`, `api.create`, Express middleware, controller, Mongoose, response and list refresh) and listed where errors can appear. Its first attempt tried to search my whole home folder; Code0 flagged this as risky, I denied it, and I re-asked with the search limited to the project folder and a rule not to open `.env` files.
+- **What I verified myself:** I opened `ApplicationForm.jsx`, `App.jsx`, `api.js`, the routes file and the controller and confirmed each step exists in the code. 
+- **Outcome:** I can explain the full request flow in my own words.
+
+### 2. Adding a "priority" feature across the stack
+- **What I asked Code0:** To add a `priority` field (Low, Medium, High, default Medium) to the model, validation, form and card, working only inside the project folder.
+- **How it helped:** It edited the Mongoose model, the express-validator rules, the React form (dropdown), the card display and the CSS. It also noticed on its own that the `pick()` whitelist in the controller had to allow the new field, otherwise the API would silently drop it. It ran the tests and the client build itself.
+- **What I verified myself:** I approved each diff before it was applied. In the browser I confirmed the dropdown appears, existing applications show "Priority: Medium", and editing one to High shows "Priority: High". I sent an invalid value with curl (`"priority":"Urgent"`) and got a 400 response: "Priority must be Low, Medium, or High".
+- **Outcome:** The feature works end to end, and the original tests still passed.
+
+### 3. Writing API tests
+- **What I asked Code0:** To add three tests for the priority field (default is Medium, an invalid value returns 400, updating to High works), changing only the test file.
+- **How it helped:** It wrote the tests in the existing Jest and Supertest style.
+- **What I verified myself:** I ran `npm test` myself and all 14 tests passed (11 original plus 3 new). 
+- **Outcome:** The priority feature now has automated test coverage.
 
 ## Known limitations
 - No user accounts: all data is shared in one collection
